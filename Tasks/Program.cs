@@ -4,7 +4,7 @@ class Program
 {
     static void Main()
     {
-        MiddleElement middleElement = new MiddleElement();
-        middleElement.Decision();
+        _2_TheCheapestWay _2_TheCheapestWay = new _2_TheCheapestWay();
+        _2_TheCheapestWay.Decision();
     }
 }
