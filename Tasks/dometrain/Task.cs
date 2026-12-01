@@ -617,6 +617,275 @@ namespace Tasks.dometrain
             }
         }
 
+        public static void PrintMultiplicationTable()
+        {
+            // Your code here
+            // Print a 3x3 multiplication table
+            // Each row should show: row * 1, row * 2, row * 3
+            // Values separated by spaces, each row on a new line
+            for (int i = 1; i < 4; i++)
+            {
+                for (int j = 1; j < 4; j++)
+                {
+                    if (j == 3)
+                    {
+                        Console.Write($"{i * j}");
+                        break;
+                    }
+                    Console.Write($"{i * j} ");
+                }
+                Console.WriteLine();
+            }
+        }
 
+        public static void Greet()
+        {
+            PrintGreeting1();
+            // Call your private greeting method here
+        }
+
+        private static void PrintGreeting1()
+        {
+            Console.WriteLine("Hello, World!");
+        }
+        // Define a private method called PrintGreeting that prints "Hello, World!"
+        // Your code here
+
+        public static void PrintSum(int a, int b)
+        {
+            // Print the sum of a and b
+            // Your code here
+            Console.WriteLine(a + b);
+        }
+
+        public static int Square(int number)
+        {
+            // Your code here
+            return number * number;
+        }
+
+        // Step 1: Create an Add method that takes two integers and returns their sum
+        public static int Add2(int x, int y)
+        {
+            // Your code here
+            return x + y;
+        }
+
+        // Step 2: Use the Add method's return value in a calculation
+        // Calculate: Add(a, b) multiplied by c
+        public static int Calculate2(int a, int b, int c)
+        {
+            // Your code here - call Add and use its result
+            return Add2(a, b) * c;
+        }
+
+        // Create an Add method that takes 2 integers and returns their sum
+        public static int Add3(int a, int b)
+        {
+            // Your code here
+            return a + b;
+        }
+
+        // Create an overloaded Add method that takes 3 integers and returns their sum
+        public static int Add3(int a, int b, int c)
+        {
+            // Your code here
+            return a + b + c;
+        }
+
+        public static string CreateProfile(string name, int age, string city, bool isActive)
+        {
+            return $"{name}, {age}, {city}, {isActive}";
+        }
+
+        public static string CallWithNamedArguments(int scenario)
+        {
+            switch (scenario)
+            {
+                case 1:
+                    return CreateProfile(name: "Alice", age: 25, city: "Paris", isActive: true);
+                case 2:
+                    return CreateProfile(name: "Bob", age: 30, city: "London", isActive: false);
+                case 3:
+                    return CreateProfile(name: "Carol", age: 22, city: "Tokyo", isActive: true);
+                case 4:
+                    return CreateProfile(name: "David", age: 40, city: "Berlin", isActive: false);
+                default:
+                    return "Invalid scenario";
+            }
+        }
+
+        public static string Greet(string name, string prefix = "Hello")
+        {
+            return $"{prefix}, {name}!";
+        }
+
+        public static int SumAll(params int[] numbers)
+        {
+            // Your code here
+            if (numbers != null)
+            {
+                return numbers.Sum();
+            }
+            return 0;
+        }
+
+        public static string SwapAndReturn(int a, int b)
+        {
+            // Call your own Swap method below to swap the values
+            // Then use ResultFormatter.Format to return the result
+            Swap(ref a, ref b);
+            return $"{a}, {b}";
+        }
+
+        // Implement the Swap method that exchanges two integers using ref
+        public static void Swap(ref int x, ref int y)
+        {
+            // Your code here - swap the values of x and y
+            int save = x;
+            x = y;
+            y = save;
+        }
+
+        public static bool Divide(int dividend, int divisor, out int quotient, out int remainder)
+        {
+            // Use out parameters to return both the quotient and remainder
+            // Return true if division was successful, false if divisor is zero
+            // Hint: Use the helper method DivisionHelper.FormatResult to test your outputs
+            if (divisor == 0)
+            {
+                quotient = 0;
+                remainder = 0;
+                return false;
+            }
+            quotient = dividend / divisor;
+            remainder = dividend % divisor;
+            return true;
+        }
+
+        // This wrapper method is used for testing - do not modify
+        public static string DivideAndFormat(int dividend, int divisor)
+        {
+            bool success = Divide(dividend, divisor, out int quotient, out int remainder);
+            return $"{success}, {quotient}, {remainder}";
+        }
+
+        public struct Point
+        {
+            public double X;
+            public double Y;
+
+            public Point(double x, double y)
+            {
+                X = x;
+                Y = y;
+            }
+        }
+
+        public class Solution
+        {
+            public static double DistanceFromOrigin(in Point point)
+            {
+                // Calculate the distance from origin (0, 0) to the point
+                // Use the formula: sqrt(x² + y²)
+                // The 'in' keyword means you cannot modify point.X or point.Y
+                return Math.Sqrt(Math.Pow(point.X, 2) + Math.Pow(point.Y, 2));
+            }
+        }
+
+        public static int[] BuildMultiples(int count, int step)
+        {
+            // Create an int array that holds 'count' elements
+            // Fill each slot with the correct multiple of 'step'
+            // Return the finished array
+            if (count == 0)
+                return new int[0];
+
+            int[] array = new int[count];
+            int j = 1;
+            for (int i = 0; i < count; i++, j++)
+            {
+                array[i] = step * j;
+            }
+            return array;
+        }
+
+        public static void PrintFirstAndLast(int[] numbers)
+        {
+            // Print the first element on one line
+            // Print the last element on the next line
+            Console.WriteLine(numbers[0]);
+            Console.WriteLine(numbers[^1]);
+        }
+
+        public static void PrintAllElements(int[] numbers)
+        {
+            // Use a for loop to print each element on its own line
+            // Hint: Use numbers.Length to get the array size
+            for (int i = 0; i < numbers.Length; i++)
+            {
+                Console.WriteLine(numbers[i]);
+            }
+        }
+
+        public static void PrintNames(string[] names)
+        {
+            // Use foreach to print each name on its own line
+            foreach (var item in names)
+            {
+                Console.WriteLine(item);
+            }
+        }
+
+        public static void ModifyAndPrint(int[] numbers)
+        {
+            // Change the second element to 99
+            // Then print the modified array
+            // Your code here
+            numbers[1] = 99;
+            foreach (var item in numbers)
+            {
+                Console.WriteLine(item);
+            }
+        }
+
+        public static void PrintGrid()
+        {
+            // Create a 3x3 two-dimensional array
+            // Fill it with values 1-9 (row by row)
+            // Print all values, one per line
+            int[,] array = new int[3, 3];
+            int count = 1;
+            for (int i = 0; i < array.GetLength(0); i++)
+            {
+                for (int j = 0; j < array.GetLength(1); j++)
+                {
+                    array[i, j] = count;
+                    Console.WriteLine(array[i, j]);
+                    count++;
+                }
+            }
+        }
+
+        public static void PrintTriangle()
+        {
+            // Create a jagged array with 4 rows:
+            // Row 0: [1]
+            // Row 1: [1, 2]
+            // Row 2: [1, 2, 3]
+            // Row 3: [1, 2, 3, 4]
+            // Then print each element separated by spaces, one row per line
+            int[][] array =
+            [
+                [1],
+                [1,2],
+                [1,2,3],
+                [1,2,3,4]
+            ];
+            for (int i = 0; i < array.Length; i++)
+            {
+                Console.WriteLine(string.Join(" ", array[i]));
+            }
+        }
     }
 }
