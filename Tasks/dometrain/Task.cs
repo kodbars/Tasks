@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Numerics;
 using System.Text;
 
 namespace Tasks.dometrain
@@ -887,5 +888,506 @@ namespace Tasks.dometrain
                 Console.WriteLine(string.Join(" ", array[i]));
             }
         }
+
+        public static int[] GetLastTwoElements(int[] numbers)
+        {
+            // Use range syntax to get the last two elements
+            return numbers[^2..];
+        }
+
+        public static void PrintNames()
+        {
+            // Create a List<string> containing three names: "Alice", "Bob", "Charlie"
+            // Then print each name on its own line
+            List<string> arr = ["Alice", "Bob", "Charlie"];
+            arr.ForEach(x => Console.WriteLine(x));
+        }
+
+        public static void AddItemsToList()
+        {
+            // Create an empty list of strings
+            // Add three items: "Apple", "Banana", "Cherry"
+            // Print each item on a separate line
+            List<string> arr = [];
+            arr.Add("Apple");
+            arr.Add("Banana");
+            arr.Add("Cherry");
+            arr.ForEach(x => Console.WriteLine(x));
+        }
+
+        public static void PrintFirstAndLast(List<string> items)
+        {
+            // Your code here
+            // Print the first item on one line
+            // Print the last item on the next line
+            Console.WriteLine(items[0]);
+            Console.WriteLine(items[^1]);
+        }
+
+        public static List<string> RemoveItem(List<string> items, string itemToRemove)
+        {
+            // Your code here
+            items.Remove(itemToRemove);
+            return items;
+        }
+
+        public static string FindItem(List<string> items, string searchItem)
+        {
+            // Your code here
+            if (items.Contains(searchItem))
+            {
+                return $"Found at index {items.IndexOf(searchItem)}";
+            }
+            return "Not found";
+        }
+
+        public static List<int> SortAscending(List<int> numbers)
+        {
+            // Your code here
+            numbers.Sort();
+            numbers.Reverse();
+            return numbers;
+        }
+
+        public static Dictionary<string, int> CreateAgeDictionary()
+        {
+            // Your code here
+            Dictionary<string, int> arr = new()
+            {
+                ["Alice"] = 25,
+                ["Bob"] = 30,
+                ["Charlie"] = 35
+            };
+            return arr;
+        }
+
+        public static string BuildAndRetrieve(string keyToRetrieve)
+        {
+            // Create a dictionary to store fruit colors
+            // Add these items:
+            //   "apple" -> "red"
+            //   "banana" -> "yellow"
+            //   "grape" -> "purple"
+            // Return the value for the given key
+            Dictionary<string, string> arr = new()
+            {
+                ["apple"] = "red",
+                ["banana"] = "yellow",
+                ["grape"] = "purple",
+            };
+            return arr[keyToRetrieve];
+        }
+
+        public static string GetValueSafely(Dictionary<string, int> inventory, string item)
+        {
+            // Your code here
+            if (!inventory.ContainsKey(item))
+            {
+                return $"{item}: not found";
+            }
+            inventory.TryGetValue(item, out int test);
+            return $"{item}: {test} in stock";
+        }
+
+        public static void PrintDictionary(Dictionary<string, int> dictionary)
+        {
+            // Your code here
+            foreach (var (key, value) in dictionary)
+            {
+                Console.WriteLine($"{key}: {value}");
+            }
+        }
+
+        //Классы и объекты ООП
+        public static Person CreatePerson()
+        {
+            // Create and return a new Person instance
+            return new Person();
+        }
+
+        public class Person
+        {
+
+        }
+
+        public class Person2
+        {
+            // TODO: Add a public string field called Name
+
+            // TODO: Add a public int field called Age
+            public string Name;
+            public int Age;
+        }
+
+        public static Person2 CreatePerson(string name, int age)
+        {
+            // Create a new Person object
+            Person2 person2 = new()
+            {
+                Name = name,
+                Age = age
+            };
+            // TODO: Set the Name and Age fields on the person object using the provided parameters
+
+            // TODO: Return the person
+            return person2;
+        }
+
+        public class Book
+        {
+            public string Title;
+            public string Author;
+            public int PageCount;
+            public bool IsAvailable;
+
+            public Book()
+            {
+                Title = "Untitled";
+                Author = "Unknown";
+                PageCount = 0;
+                IsAvailable = true;
+            }
+            // TODO: Create a default constructor that sets:
+            // - Title to "Untitled"
+            // - Author to "Unknown"
+            // - PageCount to 0
+            // - IsAvailable to true
+        }
+
+        //public class Person
+        //{
+        //    public string Name;
+        //    public int Age;
+
+        //    // Create a parameterized constructor that takes name and age
+        //    // Your code here
+        //    public Person(string name, int age)
+        //    {
+        //        Name = name;
+        //        Age = age;
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static string CreatePersonInfo(string name, int age)
+        //    {
+        //        // Create a Person using the parameterized constructor
+        //        // Return a string in format: "Name: [name], Age: [age]"
+        //        Person pers = new Person(name, age);
+        //        return $"Name: {pers.Name}, Age: {pers.Age}";
+        //    }
+        //}
+
+
+        //public class Person
+        //{
+        //    public string Name;
+        //    public int Age;
+
+        //    // TODO: Create a constructor that takes only a name parameter
+        //    // Set Age to a default value of 0
+
+        //    // TODO: Create a constructor that takes both name and age parameters
+        //    public Person(string name)
+        //    {
+        //        Name = name;
+        //        Age = 0;
+        //    }
+
+        //    public Person(string name, int age)
+        //    {
+        //        Name = name;
+        //        Age = age;
+        //    }
+
+        //    public string GetInfo()
+        //    {
+        //        return $"{Name} is {Age} years old";
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static string CreatePerson(string name)
+        //    {
+        //        Person person = new Person(name);
+        //        return person.GetInfo();
+        //    }
+
+        //    public static string CreatePersonWithAge(string name, int age)
+        //    {
+        //        Person person = new Person(name, age);
+        //        return person.GetInfo();
+        //    }
+        //}
+
+
+        //public class Product
+        //{
+        //    private string _name;
+        //    private decimal _price;
+
+        //    public string Name
+        //    {
+        //        get { return _name; }
+        //        set { _name = value; }
+        //    }
+        //    public decimal Price
+        //    {
+        //        get { return _price; }
+        //        set
+        //        {
+        //            if (value > 0)
+        //            {
+        //                _price = value;
+        //            }
+
+        //        }
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static string GetProductInfo(string name, decimal price)
+        //    {
+        //        Product product = new Product();
+        //        product.Name = name;
+        //        product.Price = price;
+        //        return $"{product.Name}: ${product.Price}";
+        //    }
+        //}
+
+
+        //public class Person
+        //{
+        //    // TODO: Convert these fields to auto-properties
+        //    public string Name { get; set; }
+        //    public int Age { get; set; }
+        //    public string Email { get; set; }
+
+        //    public Person(string name, int age, string email)
+        //    {
+        //        Name = name;
+        //        Age = age;
+        //        Email = email;
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static string GetPersonInfo(string name, int age)
+        //    {
+        //        var person = new Person(name, age, "test@example.com");
+        //        return $"{person.Name}, {person.Age}, {person.Email}";
+        //    }
+        //}
+
+
+        //public class Person
+        //{
+        //    public string Name { get; }
+        //    public int BirthYear { get; }
+
+        //    public Person(string name, int birthYear)
+        //    {
+        //        // Your code here
+        //        Name = name;
+        //        BirthYear = birthYear;
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static string GetPersonInfo(string name, int birthYear)
+        //    {
+        //        Person person = new Person(name, birthYear);
+        //        return $"{person.Name} was born in {person.BirthYear}";
+        //    }
+        //}
+
+
+        //public class BankAccount
+        //{
+        //    public string AccountHolder { get; private set; }
+        //    public decimal Balance { get; private set; }
+        //    public BankAccount(string accountHolder, decimal balance)
+        //    {
+        //        AccountHolder = accountHolder;
+        //        Balance = balance;
+        //    }
+
+        //    public decimal Deposit(decimal depositAmount)
+        //    {
+        //        return Balance += depositAmount;
+        //    }
+
+        //    public decimal Withdraw(decimal depositAmount)
+        //    {
+        //        if (Balance < depositAmount)
+        //        {
+        //            return -1m;
+        //        }
+        //        return Balance -= depositAmount;
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static string GetBankAccountInfo(string accountHolder, decimal initialDeposit)
+        //    {
+        //        var account = new BankAccount(accountHolder, initialDeposit);
+        //        return $"{account.AccountHolder}: {account.Balance}";
+        //    }
+
+        //    public static decimal DepositAndGetBalance(string accountHolder, decimal initialDeposit, decimal depositAmount)
+        //    {
+        //        var account = new BankAccount(accountHolder, initialDeposit);
+        //        return account.Deposit(depositAmount);
+        //    }
+
+        //    public static decimal WithdrawAndGetBalance(string accountHolder, decimal initialDeposit, decimal withdrawAmount)
+        //    {
+        //        var account = new BankAccount(accountHolder, initialDeposit);
+        //        return account.Withdraw(withdrawAmount);
+        //    }
+        //}
+
+
+        //public class Person
+        //{
+        //    private string name;
+        //    private int age;
+
+        //    public Person(string name, int age)
+        //    {
+        //        this.name = name;
+        //        this.age = age;
+        //    }
+
+        //    public string Describe()
+        //    {
+        //        return $"{name} is {age} years old";
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static string CreateAndDescribePerson(string name, int age)
+        //    {
+        //        Person person = new Person(name, age);
+        //        return person.Describe();
+        //    }
+        //}
+
+
+        //public class Person
+        //{
+        //    public string Name;
+        //    public int Age;
+
+        //    public string Greet()
+        //    {
+        //        return $"Hello, I'm {Name} and I'm {Age} years old.";
+        //    }
+
+
+        //}
+
+        //public class Solution
+        //{
+        //    public static string GetPersonInfo(string name, int age)
+        //    {
+        //        Person person = new Person();
+        //        person.Name = name;
+        //        person.Age = age;
+        //        return person.Greet();
+        //    }
+        //}
+
+
+
+        //public class Solution
+        //{
+        //    public static string TestBankAccount(double initialDeposit, double withdrawAmount)
+        //    {
+        //        BankAccount bank = new BankAccount(initialDeposit);
+        //        bool isBalance = bank.Withdraw(withdrawAmount);
+        //        return $"Balance: {bank.GetBalance():F2}, Withdrawal: {(isBalance ? "Success" : "Failed")}";
+        //    }
+        //}
+
+        //public class BankAccount
+        //{
+        //    private double balance;
+        //    public BankAccount(double balance)
+        //    {
+        //        this.balance = balance;
+        //    }
+
+        //    public double GetBalance()
+        //    {
+        //        return balance;
+        //    }
+
+        //    public void Deposit(double amount)
+        //    {
+        //        balance += amount;
+        //    }
+
+        //    public bool Withdraw(double amount)
+        //    {
+        //        if (balance < amount)
+        //        {
+        //            return false;
+        //        }
+        //        balance -= amount;
+        //        return true;
+        //    }
+        //}
+
+
+        //public class Solution
+        //{
+        //    public static int GetInstanceCount()
+        //    {
+        //        Player.ResetCount();
+        //        Player p1 = new Player("Alice");
+        //        Player p2 = new Player("Bob");
+        //        Player p3 = new Player("Charlie");
+        //        return Player.GetCount();
+        //    }
+
+        //    public static int CreatePlayers(int count)
+        //    {
+        //        Player.ResetCount();
+        //        for (int i = 0; i < count; i++)
+        //        {
+        //            Player p1 = new Player($"i");
+        //        }
+        //        return Player.GetCount();
+        //    }
+        //}
+
+
+        //public class Solution
+        //{
+        //    private static int count;
+        //    public static int GetNextId()
+        //    {
+        //        count++;
+        //        return count;
+        //    }
+
+        //    public static int GetCurrentCount()
+        //    {
+        //        return count;
+        //    }
+
+        //    public static void ResetCounter()
+        //    {
+        //        count = 0;
+        //    }
+        //}
     }
 }
