@@ -1389,5 +1389,577 @@ namespace Tasks.dometrain
         //        count = 0;
         //    }
         //}
+
+        public class MathUtilities
+        {
+            public static double CalculateCircleArea(double radius)
+            {
+                return Math.PI * Math.Pow(radius, 2);
+            }
+        }
+
+        //public class Animal
+        //{
+        //    public string Name { get; set; }
+        //    public int Age { get; set; }
+
+        //    public Animal(string name, int age)
+        //    {
+        //        Name = name;
+        //        Age = age;
+        //    }
+
+        //    public string Speak()
+        //    {
+        //        return "Some sound";
+        //    }
+
+        //    public string GetInfo()
+        //    {
+        //        return $"{Name} is {Age} years old";
+        //    }
+        //}
+
+        //public class Dog : Animal
+        //{
+        //    public Dog(string name, int age) : base(name, age) { }
+        //    public string Speak()
+        //    {
+        //        return $"Woof! My name is {Name}";
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static string MakeDogSpeak(string name, int age)
+        //    {
+        //        Dog dog = new Dog(name, age);
+        //        return dog.Speak();
+        //    }
+
+        //    public static string GetDogInfo(string name, int age)
+        //    {
+        //        Dog dog = new Dog(name, age);
+        //        return dog.GetInfo();
+        //    }
+        //}
+
+
+        //public class Person
+        //{
+        //    public string Name { get; protected set; }
+
+        //    public Person(string name)
+        //    {
+        //        Name = name;
+        //    }
+
+        //    public virtual string GetInfo()
+        //    {
+        //        return $"Name: {Name}";
+        //    }
+        //}
+
+        //public class Employee : Person
+        //{
+        //    public string Department { get; private set; }
+
+
+        //    public Employee(string name, string department) : base(name)
+        //    {
+        //        Department = department;
+        //    }
+
+
+        //    public override string GetInfo()
+        //    {
+        //        return base.GetInfo() + $", Department: {Department}";
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static string CreateEmployee(string name, string department)
+        //    {
+        //        Employee emp = new Employee(name, department);
+        //        return emp.GetInfo();
+        //    }
+        //}
+
+
+        //public class Solution
+        //{
+        //    public static string TestAnimalSpeak(string animalType)
+        //    {
+        //        switch (animalType.ToLower())
+        //        {
+        //            case "dog":
+        //                return new Dog().Speak();
+        //            case "cat":
+        //                return new Cat().Speak();
+        //            default:
+        //                return new Animal().Speak();
+        //        }
+        //    }
+        //}
+
+        //public class Animal
+        //{
+        //    public virtual string Speak()
+        //    {
+        //        return "Some sound";
+        //    }
+        //}
+
+        //public class Dog : Animal
+        //{
+        //    public override string Speak()
+        //    {
+        //        return "Woof!";
+        //    }
+        //}
+
+        //public class Cat : Animal
+        //{
+        //    public override string Speak()
+        //    {
+        //        return "Meow!";
+        //    }
+        //}
+
+
+        //public abstract class Shape
+        //{
+        //    public abstract double CalculateArea();
+        //    public abstract double CalculatePerimeter();
+        //}
+
+        //public class Circle : Shape
+        //{
+        //    private double radius;
+        //    public Circle(double radius)
+        //    {
+        //        this.radius = radius;
+        //    }
+        //    public override double CalculateArea()
+        //    {
+        //        return Math.PI * Math.Pow(radius, 2);
+        //    }
+        //    public override double CalculatePerimeter()
+        //    {
+        //        return 2.0d * Math.PI * radius;
+        //    }
+        //}
+
+        //public class Rectangle : Shape
+        //{
+        //    private double width;
+        //    private double height;
+        //    public Rectangle(double width, double height)
+        //    {
+        //        this.width = width;
+        //        this.height = height;
+        //    }
+
+        //    public override double CalculateArea()
+        //    {
+        //        return width * height;
+        //    }
+        //    public override double CalculatePerimeter()
+        //    {
+        //        return 2.0d * (width + height);
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static double GetCircleArea(double radius)
+        //    {
+        //        Circle circle = new Circle(radius);
+        //        return Math.Round(circle.CalculateArea(), 2);
+        //    }
+
+        //    public static double GetCirclePerimeter(double radius)
+        //    {
+        //        Circle circle = new Circle(radius);
+        //        return Math.Round(circle.CalculatePerimeter(), 2);
+        //    }
+
+        //    public static double GetRectangleArea(double width, double height)
+        //    {
+        //        Rectangle rect = new Rectangle(width, height);
+        //        return Math.Round(rect.CalculateArea(), 2);
+        //    }
+
+        //    public static double GetRectanglePerimeter(double width, double height)
+        //    {
+        //        Rectangle rect = new Rectangle(width, height);
+        //        return Math.Round(rect.CalculatePerimeter(), 2);
+        //    }
+        //}
+
+
+        //public interface IMovable
+        //{
+        //    string Move();
+        //}
+
+        //public class Solution
+        //{
+        //    public static string TestMovement(IMovable movable)
+        //    {
+        //        return movable.Move();
+        //    }
+        //}
+
+        //public class Car : IMovable
+        //{
+        //    public string Model { get; set; }
+
+        //    public Car(string model)
+        //    {
+        //        Model = model;
+        //    }
+
+        //    public string Move()
+        //    {
+        //        return $"{Model} is driving on the road";
+        //    }
+        //}
+
+        //public class Boat : IMovable
+        //{
+        //    public string Name { get; set; }
+
+        //    public Boat(string name)
+        //    {
+        //        Name = name;
+        //    }
+
+        //    public string Move()
+        //    {
+        //        return $"{Name} is sailing on water";
+        //    }
+        //}
+
+        //public class Airplane : IMovable
+        //{
+        //    public string FlightNumber { get; set; }
+
+        //    public Airplane(string flightNumber)
+        //    {
+        //        FlightNumber = flightNumber;
+        //    }
+
+        //    public string Move()
+        //    {
+        //        return $"Flight {FlightNumber} is flying through the sky";
+        //    }
+        //}
+
+
+        //public interface IMovable
+        //{
+        //    void Move(int distance);
+        //    int TotalDistance { get; }
+        //}
+
+        //public class Solution
+        //{
+        //    public static int GetTotalDistanceTraveled(Car car, int[] movements)
+        //    {
+        //        foreach (var item in movements)
+        //        {
+        //            car.Move(item);
+        //        }
+        //        return car.TotalDistance;
+        //    }
+        //}
+
+        //public class Car : IMovable
+        //{
+        //    public string Model { get; set; }
+        //    public int TotalDistance { get; private set; }
+
+        //    public Car(string model)
+        //    {
+        //        Model = model;
+        //        TotalDistance = 0;
+        //    }
+
+        //    public void Move(int distance)
+        //    {
+        //        TotalDistance += distance;
+        //    }
+        //}
+
+
+        //public interface IMovable
+        //{
+        //    string Move();
+        //}
+
+        //public interface ISoundMaker
+        //{
+        //    string MakeSound();
+        //}
+
+        //public class Solution
+        //{
+        //    public static string TestRobot(Robot robot)
+        //    {
+        //        return robot.Move() + " " + robot.MakeSound();
+        //    }
+        //}
+
+        //public class Robot : IMovable, ISoundMaker
+        //{
+        //    public string Move()
+        //    {
+        //        return "Moving forward";
+        //    }
+        //    public string MakeSound()
+        //    {
+        //        return "Beep boop!";
+        //    }
+        //}
+
+
+        //public interface IVehicle
+        //{
+        //    // Required property - all implementers must provide this
+        //    string Brand { get; }
+
+        //    // Default interface method - provides a default implementation
+        //    // Classes can optionally override this method
+        //    public string GetDescription()
+        //    {
+        //        return $"Vehicle: {Brand}";
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static string GetVehicleInfo(IVehicle vehicle)
+        //    {
+        //        return vehicle.GetDescription();
+        //    }
+        //}
+
+        //public class Bicycle : IVehicle
+        //{
+        //    public string Brand { get; }
+
+        //    public Bicycle(string brand)
+        //    {
+        //        Brand = brand;
+        //    }
+        //}
+
+        //public class Car : IVehicle
+        //{
+        //    public string Brand { get; }
+        //    public int Horsepower { get; }
+
+        //    public Car(string brand, int horsepower)
+        //    {
+        //        Brand = brand;
+        //        Horsepower = horsepower;
+        //    }
+
+        //    public string GetDescription()
+        //    {
+        //        return $"Car: {Brand} ({Horsepower} HP)";
+        //    }
+        //}
+
+
+        //public struct Point
+        //{
+        //    public int X;
+        //    public int Y;
+        //}
+
+        //public class Solution
+        //{
+        //    public static string DescribePoint(int x, int y)
+        //    {
+        //        Point p;
+        //        p.X = x;
+        //        p.Y = y;
+        //        return $"Point({p.X}, {p.Y})";
+        //    }
+        //}
+
+
+        //public struct Player
+        //{
+        //    public string Name;
+        //    public int Health;
+        //    public int Score;
+
+        //    public Player(string name, int health, int score)
+        //    {
+        //        Name = name;
+        //        Health = health;
+        //        Score = score;
+        //    }
+
+        //    public void TakeDamage(int damage)
+        //    {
+        //        Health -= damage;
+        //        if (Health < 0) Health = 0;
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static int GetOriginalHealthAfterModifyingCopy(int initialHealth, int damageToApply)
+        //    {
+        //        Player p = new Player("Bob", initialHealth, 0);
+        //        Player p2 = p;
+        //        p2.TakeDamage(damageToApply);
+        //        return p.Health;
+        //    }
+        //}
+
+
+        //Перечисления enum
+        //public enum DayOfWeek
+        //{
+        //    Sunday,
+        //    Monday,
+        //    Tuesday,
+        //    Wednesday,
+        //    Thursday,
+        //    Friday,
+        //    Saturday
+        //}
+
+        //public class Solution
+        //{
+        //    public static string GetDayType(DayOfWeek day)
+        //    {
+        //        if ((int)day is > 0 and < 6)
+        //        {
+        //            return "Weekday";
+        //        }
+        //        return "Weekend";
+        //    }
+        //}
+
+
+        //public enum DayOfWeek
+        //{
+        //    Sunday = 0,
+        //    Monday = 1,
+        //    Tuesday = 2,
+        //    Wednesday = 3,
+        //    Thursday = 4,
+        //    Friday = 5,
+        //    Saturday = 6
+        //}
+
+        //public class Solution
+        //{
+        //    public static int GetEnumValue(DayOfWeek day)
+        //    {
+        //        return (int)day;
+        //    }
+        //}
+
+
+        //public class Solution
+        //{
+        //    public static string GetDayType(DayOfWeek day)
+        //    {
+        //        switch ((int)day)
+        //        {
+        //            case 1:
+        //            case 2:
+        //            case 3:
+        //            case 4:
+        //            case 5:
+        //                return "Weekday";
+        //            case 0:
+        //                return "Weekend";
+        //            default:
+        //                return "Weekend";
+        //        }
+        //    }
+        //}
+
+
+        //record что-то новое
+        //public record Person(string Name, int Age);
+
+        //public class Solution
+        //{
+        //    public static Person CreatePerson(string name, int age)
+        //    {
+        //        Person p = new Person(name, age);
+        //        return p;
+        //    }
+
+        //    public static string GetPersonInfo(Person person)
+        //    {
+        //        return $"Name: {person.Name}, Age: {person.Age}";
+        //    }
+
+        //    public static bool ArePeopleEqual(Person person1, Person person2)
+        //    {
+        //        return person1 == person2;
+        //    }
+        //}
+
+
+        //record с изменением через with
+        //public record Person(string Name, int Age);
+
+        //public record Product(string Name, decimal Price, int Stock);
+
+        //public record Employee(string Name, string Title, int Salary);
+
+        //public static Person UpdateAge(Person person, int newAge)
+        //{
+        //    return person with { Age = newAge };
+        //}
+
+        //public static Product ApplyDiscount(Product product, decimal newPrice)
+        //{
+        //    return product with { Price = newPrice };
+        //}
+
+        //public static Employee Promote(Employee employee, string newTitle, int salaryIncrease)
+        //{
+
+        //    return employee with { Title = newTitle, Salary = employee.Salary + salaryIncrease };
+        //}
+
+        //Исключения Exception
+        //public static void SafeDivide(int dividend, int divisor)
+        //{
+        //    try
+        //    {
+        //        Console.WriteLine($"Result: {dividend / divisor}");
+        //    }
+        //    catch (DivideByZeroException ex)
+        //    {
+        //        Console.WriteLine("Error: Cannot divide by zero!");
+        //    }
+        //}
+
+
+        //public static void PrintExceptionMessage(string input)
+        //{
+        //    try
+        //    {
+        //        Console.WriteLine($"Parsed: {int.Parse(input)}");
+        //    }
+        //    catch (FormatException ex)
+        //    {
+        //        Console.WriteLine(ex.Message);
+        //    }
+        //}
     }
 }
