@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Numerics;
 using System.Text;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Tasks.dometrain
 {
@@ -1960,6 +1961,472 @@ namespace Tasks.dometrain
         //    {
         //        Console.WriteLine(ex.Message);
         //    }
+        //}
+
+
+
+        //public static void ProcessInput(string numberText, string divisorText)
+        //{
+        //    try
+        //    {
+        //        Console.WriteLine($"Result: {(int.Parse(numberText) / int.Parse(divisorText))}");
+        //    }
+        //    catch (FormatException ex)
+        //    {
+        //        Console.WriteLine("Error: Invalid number format");
+        //    }
+        //    catch (DivideByZeroException ex)
+        //    {
+        //        Console.WriteLine("Error: Cannot divide by zero");
+        //    }
+        //}
+
+
+
+        //public static void ProcessNumber(string input)
+        //{
+        //    try
+        //    {
+        //        Console.WriteLine(int.Parse(input) * 2);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine("Invalid input");
+        //    }
+        //    finally
+        //    {
+        //        Console.WriteLine("Done");
+        //    }
+        //}
+
+
+
+        //public static int CalculateSquareRoot(int number)
+        //{
+        //    if (number < 0)
+        //    {
+        //        throw new ArgumentException("Number cannot be negative");
+        //    }
+        //    return (int)Math.Sqrt(number);
+        //}
+
+
+
+        //public class InvalidAgeException : Exception
+        //{
+        //    public int ProvidedAge { get; }
+
+        //    public InvalidAgeException(string message, int providedAge)
+        //        : base(message)
+        //    {
+        //        ProvidedAge = providedAge;
+        //    }
+        //}
+        //public static void ValidateAge(int age)
+        //{
+        //    if (age is >= 0 and <= 150)
+        //    {
+
+        //    }
+        //    else if (age < 0)
+        //    {
+        //        throw new InvalidAgeException($"Age cannot be negative. Received: {age}", age);
+        //    }
+        //    else
+        //    {
+        //        throw new InvalidAgeException($"Age cannot exceed 150. Received: {age}", age);
+        //    }
+        //}
+
+        //public static string Describe(int age)
+        //{
+        //    try
+        //    {
+        //        ValidateAge(age);
+        //        return "Valid";
+        //    }
+        //    catch (InvalidAgeException ex)
+        //    {
+        //        return $"{ex.Message} (ProvidedAge: {ex.ProvidedAge})";
+        //    }
+        //}
+
+
+
+        //Generic обобщенные классы
+        //public class Box<T>
+        //{
+        //    public T Value;
+        //    public Box(T Value)
+        //    {
+        //        this.Value = Value;
+        //    }
+        //}
+        //public static Box<T> CreateBox<T>(T value)
+        //{
+        //    return new Box<T>(value);
+        //}
+
+        //public static T GetBoxValue<T>(Box<T> box)
+        //{
+        //    return box.Value;
+        //}
+
+
+
+        //public class Box<T>
+        //{
+        //    public T Value { get; set; }
+
+        //    public Box(T value)
+        //    {
+        //        Value = value;
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static (Box<int>, Box<string>) CreateBoxes(int number, string text)
+        //    {
+        //        return (new Box<int>(number), new Box<string>(text));
+        //    }
+
+        //    public static string GetBoxContents(int number, string text)
+        //    {
+        //        var boxes = CreateBoxes(number, text);
+        //        return $"Int: {boxes.Item1.Value}, String: {boxes.Item2.Value}";
+        //    }
+        //}
+
+
+
+        //дженерик метод
+        //public static string Print<T>(T value)
+        //{
+        //    return $"Value: {value}, Type: {typeof(T).Name}";
+        //}
+
+
+
+        //Ограничения дженериков
+        //public class Solution
+        //{
+        //    public static T CreateInstance<T>() where T : new()
+        //    {
+        //        return new T();
+        //    }
+        //}
+
+        //public class Person
+        //{
+        //    public string Name { get; set; } = "Unknown";
+        //    public int Age { get; set; } = 0;
+        //}
+
+
+        //Делегаты и события
+        //public delegate int MathOperation(int x, int y);
+        //public static int ApplyOperation(int a, int b, MathOperation operation)
+        //{
+        //    return operation(a, b);
+        //}
+
+        //public static int Add(int x, int y) => x + y;
+        //public static int Subtract(int x, int y) => x - y;
+        //public static int Multiply(int x, int y) => x * y;
+        //public static int Divide(int x, int y) => x / y;
+
+
+
+        //public delegate string Greeter(string name);
+
+        //public class Solution
+        //{
+        //    public static string FormalGreeting(string name)
+        //    {
+        //        return $"Good day, {name}. How may I assist you?";
+        //    }
+
+        //    public static string CasualGreeting(string name)
+        //    {
+        //        return $"Hey {name}! What's up?";
+        //    }
+
+        //    public static string ShortGreeting(string name)
+        //    {
+        //        return $"Hi {name}!";
+        //    }
+
+        //    public static string ExecuteGreeting(string name, Greeter greeter)
+        //    {
+        //        return greeter(name);
+        //    }
+        //}
+
+
+
+        //public static string ExecuteActions(string[] messages, Action<string, List<string>> logger)
+        //{
+        //    List<string> array = new List<string>();
+        //    foreach (var item in messages)
+        //    {
+        //        logger(item, array);
+        //    }
+        //    return string.Join("\n", array);
+        //}
+
+        //public static void LogMessage(string message, List<string> output)
+        //{
+        //    output.Add($"[LOG] {message}");
+        //}
+
+        //public static void LogWithTimestamp(string message, List<string> output)
+        //{
+        //    output.Add($"[2024-01-01] {message}");
+        //}
+
+
+        //У делегата Func последний всегда возвращаемое значение
+        //public static int Calculate(int a, int b, Func<int, int, int> operation)
+        //{
+        //    return operation(a, b);
+        //}
+
+
+        //public static int ApplyTransform(int number, Func<int, int> transform)
+        //{
+        //    return transform(number);
+        //}
+
+        //public static Func<int, int> GetDoubler()
+        //{
+        //    return x => x * 2;
+        //}
+
+        //public static Func<int, int> GetSquarer()
+        //{
+        //    return x => (int)Math.Pow(x, 2);
+        //}
+
+        //public static Func<int, int> GetNegator()
+        //{
+        //    return x => -x;
+        //}
+
+
+
+        //public static int ProcessNumber(int number, Func<int, int> processor)
+        //{
+        //    return processor(number);
+        //}
+
+        //public static int RunComplexProcessing(int number)
+        //{
+
+
+        //    Func<int, int> complexProcessor = x =>
+        //    {
+        //        if (x < 0)
+        //        {
+        //            x = -1 * x;
+        //        }
+        //        return x * 2 + 10;
+        //    };
+
+        //    return ProcessNumber(number, complexProcessor);
+        //}
+
+
+
+        //События Events
+        //EventHandler и EventHandler<T> - встроенные делегаты
+        //public class TemperatureMonitor
+        //{
+        //    public event EventHandler<int> TemperatureAlert;
+
+        //    public void CheckTemperature(int temperature)
+        //    {
+        //        if (temperature >= 100)
+        //        {
+        //            TemperatureAlert?.Invoke(this, temperature);
+        //        }
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static void RunTemperatureMonitor(int[] temperatures)
+        //    {
+        //        var monitor = new TemperatureMonitor();
+        //        monitor.TemperatureAlert += (y, x) => Console.WriteLine($"ALERT: Temperature is {x} degrees!");
+
+        //        foreach (int temp in temperatures)
+        //        {
+        //            monitor.CheckTemperature(temp);
+        //        }
+        //    }
+        //}
+
+
+
+        //public delegate void OrderHandler(string orderName);
+
+        //public class OrderProcessor
+        //{
+        //    public event OrderHandler OrderReceived;
+        //    public event OrderHandler OrderCompleted;
+
+        //    public void ProcessOrder(string orderName)
+        //    {
+        //        OrderReceived?.Invoke(orderName);
+
+        //        OrderCompleted?.Invoke(orderName);
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static void RunOrderSystem(string[] orderNames)
+        //    {
+        //        OrderProcessor processor = new OrderProcessor();
+        //        processor.OrderReceived += (x) => Console.WriteLine($"Order received: {x}");
+        //        processor.OrderCompleted += (x) => Console.WriteLine($"Order completed: {x}");
+
+        //        foreach (string order in orderNames)
+        //        {
+        //            processor.ProcessOrder(order);
+        //        }
+        //    }
+        //}
+
+
+
+        //LINQ
+        //public static int GetFirstElement(List<int> numbers)
+        //{
+        //    return numbers.FirstOrDefault();
+        //}
+
+
+
+        //public static List<int> GetEvenNumbersDoubled(List<int> numbers)
+        //{
+        //    return (from p in numbers
+        //            where p % 2 == 0
+        //            select p * 2).ToList();
+        //}
+
+
+        //Отложенное выполнение Where - просто пример такой возможности
+        //var query = numbers.Where(n => n > 3);
+        //var list = query.ToList();
+
+        //public static List<int> GetEvenNumbers(List<int> numbers)
+        //{
+        //    return numbers.Where(x => x % 2 == 0).ToList();
+        //}
+
+
+        //Создание нового списка с новыми значениями
+        //public static List<int> GetSquares(List<int> numbers)
+        //{
+        //    return numbers.Select(x => (int)Math.Pow(x, 2)).ToList();
+        //}
+
+
+        //Сортировка по возростанию
+        //public static List<string> SortNamesAlphabetically(List<string> names)
+        //{
+        //    return names.OrderBy(x => x).ToList();
+        //}
+
+
+        //Сортировка со вторым значением сортировки ThenBy
+        //public static List<string> SortByLastNameThenFirstName(List<string> fullNames)
+        //{
+        //    return fullNames.OrderBy(x => x.Split(" ")[1]).ThenBy(x => x.Split(" ")[0]).ToList();
+        //}
+
+
+
+        //public static int CountPositiveNumbers(List<int> numbers)
+        //{
+        //    return numbers.Where(x => x > 0).Count();
+        //}
+
+        //public static int SumEvenNumbers(List<int> numbers)
+        //{
+        //    return numbers.Where(x => x % 2 == 0).Sum();
+        //}
+
+
+
+        //public static double GetAverageScore(List<int> scores)
+        //{
+        //    return scores.Average();
+        //}
+
+        //public static int GetMinimumScore(List<int> scores)
+        //{
+        //    return scores.Min();
+        //}
+
+        //public static int GetMaximumScore(List<int> scores)
+        //{
+        //    return scores.Max();
+        //}
+
+
+
+        //public static string GetFirstLongName(List<string> names, int minLength)
+        //{
+        //    if (names.Where(x => x.Length >= minLength).Count() == 0)
+        //    {
+        //        return "No match found";
+        //    }
+        //    return names.FirstOrDefault(x => x.Length >= minLength);
+        //}
+
+
+
+        //public class User
+        //{
+        //    public string Username { get; set; }
+        //    public string Email { get; set; }
+
+        //    public User(string username, string email)
+        //    {
+        //        Username = username;
+        //        Email = email;
+        //    }
+        //}
+        //public static string FindUserByEmail(List<User> users, string email)
+        //{
+        //    if (users.Where(x => x.Email.Equals(email)).Count() == 0)
+        //    {
+        //        return "Not Found";
+        //    }
+        //    return users.SingleOrDefault(x => x.Email.Equals(email)).Username;
+        //}
+
+
+
+        //public static bool HasAnyNegative(List<int> numbers)
+        //{
+        //    return numbers.Any(x => x < 0);
+        //}
+
+        //public static bool AreAllPositive(List<int> numbers)
+        //{
+        //    return numbers.All(x => x > 0);
+        //}
+
+
+
+        //public static async Task<string> DelayedGreetingAsync(string name, int delayMs)
+        //{
+        //    await Task.Delay(delayMs);
+        //    return $"Hello, {name}!";
         //}
     }
 }
