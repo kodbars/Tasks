@@ -2428,5 +2428,130 @@ namespace Tasks.dometrain
         //    await Task.Delay(delayMs);
         //    return $"Hello, {name}!";
         //}
+
+
+        //считывание файла асинхронно
+        //public static async Task<string> ReadFileAsync(string filePath)
+        //{
+        //    return $"Content: {await File.ReadAllTextAsync(filePath)}";
+        //}
+
+
+
+        //public static async Task<int> SumOfThreeDelaysAsync(int value1, int delay1, int value2, int delay2, int value3, int delay3)
+        //{
+        //    Task<int> task1 = ProcessValueAsync(value1, delay1);
+        //    Task<int> task2 = ProcessValueAsync(value2, delay2);
+        //    Task<int> task3 = ProcessValueAsync(value3, delay3);
+
+        //    var result = await Task.WhenAll(task1, task2, task3);
+        //    return result.Sum();
+        //}
+
+        //private static async Task<int> ProcessValueAsync(int value, int delayMs)
+        //{
+        //    await Task.Delay(delayMs);
+        //    return value * 2;
+        //}
+
+
+
+        //public static async Task<string> FirstToCompleteAsync(string message1, int delay1, string message2, int delay2, string message3, int delay3)
+        //{
+        //    Task<string> task1 = DelayedMessageAsync(message1, delay1);
+        //    Task<string> task2 = DelayedMessageAsync(message2, delay2);
+        //    Task<string> task3 = DelayedMessageAsync(message3, delay3);
+        //    Task<string> d = await Task.WhenAny(task1, task2, task3);
+
+        //    return d.Result;
+        //}
+
+        //private static async Task<string> DelayedMessageAsync(string message, int delayMs)
+        //{
+        //    await Task.Delay(delayMs);
+        //    return message;
+        //}
+
+
+
+        //String строки
+        //public static void ConvertToUpperCase(string text)
+        //{
+        //    Console.WriteLine(text.ToUpper());
+        //}
+
+        //public static void ConvertToLowerCase(string text)
+        //{
+        //    Console.WriteLine(text.ToLower());
+        //}
+
+
+        //public static string CleanupText(string text)
+        //{
+        //    return text.Trim();
+        //}
+
+
+
+        //public static string GetFirstFiveCharacters(string text)
+        //{
+        //    if (text.Length < 5)
+        //    {
+        //        return text;
+        //    }
+        //    return text.Substring(0, 5);
+        //}
+
+
+
+        //Замена текста в тексте
+        //public static string ReplaceWord(string sentence, string oldWord, string newWord)
+        //{
+        //    return sentence.Replace(oldWord, newWord);
+        //}
+
+
+
+        //public static void PrintWords(string sentence)
+        //{
+        //    foreach (var item in sentence.Split(' '))
+        //    {
+        //        Console.WriteLine(item);
+        //    }
+        //}
+
+
+
+        //public static string JoinWords(string[] words, string separator)
+        //{
+        //    return string.Join(separator, words);
+        //}
+
+
+
+        //public static int FindWordPosition(string text, string word)
+        //{
+        //    if (!text.Contains(word))
+        //    {
+        //        return -1;
+        //    }
+        //    return text.IndexOf(word);
+        //}
+
+
+
+        //Проверка наличия подстроки в строке
+        //public static bool IsTextFile(string filename)
+        //{
+        //    return filename.EndsWith(".txt");
+        //}
+
+        //public static bool IsHttpsUrl(string url)
+        //{
+        //    return url.StartsWith("https://");
+        //}
+
+
+
     }
 }
