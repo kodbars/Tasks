@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Numerics;
 using System.Text;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -2550,6 +2551,175 @@ namespace Tasks.dometrain
         //{
         //    return url.StartsWith("https://");
         //}
+
+
+        //public static bool AreEqualIgnoreCase(string text1, string text2)
+        //{
+        //    return string.Equals(text1, text2, StringComparison.OrdinalIgnoreCase);
+        //}
+
+        //public static int CompareStrings(string text1, string text2)
+        //{
+        //    return string.Compare(text1, text2);
+        //}
+
+        //public static bool AreExactlyEqual(string text1, string text2)
+        //{
+        //    return text1 == text2;
+        //}
+
+
+
+        //public static string FormatAsCurrency(decimal amount)
+        //{
+        //    return string.Format(CultureInfo.InvariantCulture, "{0:C}", amount); //Валюта
+        //}
+
+        //public static string FormatAsNumber(double value)
+        //{
+        //    return string.Format(CultureInfo.InvariantCulture, "{0:N}", value); //Точка после запятой
+        //}
+
+        //public static string FormatAsPercent(double ratio)
+        //{
+        //    return string.Format(CultureInfo.InvariantCulture, "{0:P}", ratio); //Пооценты * 100% 
+        //}
+
+
+
+        ////Интерполяция строк со спецификаторами формата
+        //public static string FormatAsCurrency(decimal amount)
+        //{
+        //    return $"{amount:C}";
+        //}
+
+        //public static string FormatAsPercent(double ratio)
+        //{
+        //    return $"{ratio:P}";
+        //}
+
+        //public static string FormatAsNumber(int value)
+        //{
+        //    return $"{value:N0}";
+        //}
+
+
+
+        //public static string BuildReport(string title, string[] items)
+        //{
+        //    StringBuilder sb = new StringBuilder();
+        //    sb.AppendLine(title);
+        //    for (int i = 0; i < title.Length; i++)
+        //    {
+        //        sb.Append("-");
+        //    }
+        //    for (int i = 0; i < items.Length; i++)
+        //    {
+        //        sb.AppendLine();
+        //        sb.Append($"{i + 1}. {items[i]}");
+        //    }
+        //    return sb.ToString();
+        //}
+
+
+        //DateTime Даты дата
+        //public static void PrintDateAndTime()
+        //{
+        //    DateTime date = DateTime.Now;
+        //    Console.WriteLine($"{date.Year}-{date.Month}-{date.Day}");
+        //    Console.WriteLine($"{date.Hour}:{date.Minute}:{date.Second}");
+        //}
+
+
+
+        //public static void PrintBirthday()
+        //{
+        //    DateTime date = new DateTime(1990, 7, 4, 14, 30, 0);
+        //    Console.Write(date.ToString("M/d/yyyy h:m:ss tt"));
+        //}
+
+
+
+        //public static string FormatAsIso(DateTime date)
+        //{
+        //    return date.ToString("yyyy-MM-dd");
+        //}
+
+        //public static string FormatAsLongDate(DateTime date)
+        //{
+        //    return date.ToString("MMMM dd, yyyy");
+        //}
+
+        //public static string FormatAsCustom(DateTime date)
+        //{
+        //    return date.ToString("dd/MM/yyyy");
+        //}
+
+
+
+        //public static bool IsValidDate(string dateString)
+        //{
+        //    return DateTime.TryParse(dateString, out _);
+        //}
+
+        //public static DateTime ParseDate(string dateString)
+        //{
+        //    return DateTime.Parse(dateString);
+        //}
+
+        //public static string ParseAndFormat(string dateString, string format)
+        //{
+        //    if (!DateTime.TryParse(dateString, out _))
+        //    {
+        //        return "Invalid";
+        //    }
+        //    return DateTime.Parse(dateString).ToString(format);
+        //}
+
+
+
+        //public static DateTime AddDaysToDate(DateTime date, int days)
+        //{
+        //    return date.AddDays(days);
+        //}
+
+        //public static DateTime AddMonthsToDate(DateTime date, int months)
+        //{
+        //    return date.AddMonths(months);
+        //}
+
+        //public static DateTime AddYearsToDate(DateTime date, int years)
+        //{
+        //    return date.AddYears(years);
+        //}
+
+        //public static int GetDaysBetween(DateTime start, DateTime end)
+        //{
+        //    return (int)(end - start).TotalDays;
+        //}
+
+
+
+        //public static int GetDaysBetween(DateTime startDate, DateTime endDate)
+        //{
+        //    return Math.Abs((endDate - startDate).Days);
+        //}
+
+
+
+        //public static bool IsInFuture(DateTime date)
+        //{
+        //    return date > DateTime.Now;
+        //}
+
+
+
+        //public static string GetDayOfWeek(int year, int month, int day)
+        //{
+        //    return new DateOnly(year, month, day).ToString("dddd");
+        //}
+
+
 
 
 
