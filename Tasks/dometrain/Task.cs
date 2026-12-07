@@ -2722,6 +2722,179 @@ namespace Tasks.dometrain
 
 
 
+        //public static string FormatTime(int hour, int minute, int second)
+        //{
+        //    return new TimeOnly(hour, minute, second).ToString("HH:mm:ss");
+        //}
+
+        //public static int GetMinutesUntil(int currentHour, int currentMinute, int targetHour, int targetMinute)
+        //{
+
+        //    return (int)Math.Abs((new TimeOnly(targetHour, targetMinute) - new TimeOnly(currentHour, currentMinute)).TotalMinutes);
+        //}
+
+        //public static bool IsBusinessHours(int hour, int minute)
+        //{
+        //    var start = new TimeOnly(9, 0);
+        //    var now = new TimeOnly(hour, minute);
+        //    var end = new TimeOnly(17, 0);
+        //    return start <= now && now < end;
+        //}
+
+
+
+
+        //Nullable 
+        //public static string CheckNullableValue(int? number)
+        //{
+        //    if (!number.HasValue)
+        //    {
+        //        return "No value";
+        //    }
+        //    return $"Has value: {number}"; //number.Value эквивалентно 
+        //}
+
+
+
+
+        //public static int GetValueOrDefault(int? number, int defaultValue)
+        //{
+        //    return number ?? defaultValue;
+        //}
+
+
+
+
+        //public static string DescribeStrings(string? nullableText, string regularText)
+        //{
+        //    return $"Nullable: {nullableText ?? "null"}, Regular: {regularText}";
+        //}
+
+
+
+
+        //public static int GetNameLength(Person? person)
+        //{
+        //    return person?.Name?.Length ?? 0;
+        //}
+
+
+
+
+        //public static int GetStringLength(string? text, bool isGuaranteedNotNull)
+        //{
+        //    if (!isGuaranteedNotNull)
+        //    {
+        //        return text?.Length ?? -1;
+        //    }
+        //    return text!.Length;
+        //}
+
+
+
+
+        //Проверка типов с помощью is
+        //        Почему стоит использовать is вместо GetType()? Посчитал важным
+        //// Using is - cleaner and handles null safely
+        //if (value is string)
+        //{
+        //    Console.WriteLine("It's a string!");
+        //}
+
+        //// Using GetType() - throws if null, more verbose
+        //if (value != null && value.GetType() == typeof(string))
+        //{
+        //    Console.WriteLine("It's a string!");
+        //}
+
+        //public static bool IsString(object value)
+        //{
+        //    return value is string;
+        //}
+
+
+
+
+        //public static string DescribeValue(object value)
+        //{
+        //    if (value is int i)
+        //        return $"Integer: {i * 2}";
+        //    else if (value is string s)
+        //        return $"String: {s.ToUpper()}";
+        //    else if (value is double d)
+        //        return $"Double: {d:N2}";
+        //    else if (value is bool b)
+        //        return $"Boolean: {(b ? "yes" : "no")}";
+        //    else
+        //        return "Unknown type";
+        //}
+
+
+
+
+        //public static string HandleObject(object value)
+        //{
+        //    return value switch
+        //    {
+        //        int i => $"Integer: {i}",
+        //        double d => $"Double: {d:F2}",
+        //        string s => $"String: {s.ToUpper()}",
+        //        bool b => $"Boolean: {b}",
+        //        null => $"Null value",
+        //        _ => "Unknown type"
+        //    };
+        //}
+
+
+
+
+        //public static string ClassifyPerson(Person person)
+        //{
+        //    return person switch
+        //    {
+        //        { Age: < 18 } => "Minor",
+        //        { Age: >= 65 } => "Senior",
+        //        { IsEmployed: true, Age: > 18 and < 64 } => "Working Adult",
+        //        { IsEmployed: false, Age: > 18 and < 64 } => "Unemployed Adult"
+        //    };
+        //}
+
+
+        //public static string CategorizeAge(int age)
+        //{
+        //    return age switch
+        //    {
+        //        < 0 => "Invalid",
+        //        < 2 => "Infant",
+        //        < 13 => "Child",
+        //        < 20 => "Teenager",
+        //        < 65 => "Adult",
+        //        >= 65 => "Senior"
+        //    };
+        //}
+
+
+
+
+        //public static string GetDayType(int dayNumber)
+        //{
+        //    return dayNumber switch
+        //    {
+        //        1 => "Monday - Start of work week",
+        //        2 => "Tuesday - Early week",
+        //        3 => "Wednesday - Midweek",
+        //        4 => "Thursday - Late week",
+        //        5 => "Friday - End of work week",
+        //        6 => "Saturday - Weekend",
+        //        7 => "Sunday - Weekend",
+        //        _ => "Invalid day"
+        //    };
+        //}
+
+
+
+
+
 
     }
 }
