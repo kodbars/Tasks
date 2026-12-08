@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Numerics;
+using System.Reflection;
 using System.Text;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -2895,6 +2896,132 @@ namespace Tasks.dometrain
 
 
 
+        //public static string ClassifyNumber(object value)
+        //{
+        //    return value switch
+        //    {
+        //        int i when i < 0 => "Negative integer",
+        //        int i1 when i1 == 0 => "Zero",
+        //        int i2 when i2 > 1 && i2 < 10 => "Small positive integer",
+        //        int i3 when i3 > 10 => "Large positive integer",
+        //        double d when d < 0 => "Negative decimal",
+        //        double d1 when d1 >= 0 => "Non-negative decimal",
+        //        string s when string.IsNullOrEmpty(s) => "Empty string",
+        //        string s1 when !string.IsNullOrEmpty(s1) => "Non-empty string",
+        //        null => "Null value",
+        //        _ => "Unknown type"
+        //    };
+        //}
 
+
+
+        //Кортежи
+        //public static (string, int) CreatePersonTuple(string name, int age)
+        //{
+        //    return (name, age);
+        //}
+
+
+
+        //public static (string Name, int Age, string City) CreateNamedPersonTuple(string name, int age, string city)
+        //{
+        //    return (Name: name, Age: age, City: city);
+        //}
+
+        //public static string GetPersonDescription(string name, int age, string city)
+        //{
+        //    (string Name, int Age, string City) nac = (name, age, city);
+        //    return $"{nac.Name} is {nac.Age} years old and lives in {nac.City}";
+        //}
+
+
+
+
+        //public static (int Min, int Max) FindMinMax(int[] numbers)
+        //{
+        //    return (numbers.Min(), numbers.Max());
+        //}
+
+
+
+        //Деконструктор кортежа
+        //public static string DeconstructPerson((string Name, int Age, string City) person)
+        //{
+        //    var (name, age, city) = person;
+        //    return $"{name} is {age} years old and lives in {city}";
+        //}
+
+
+        //Анонимный класс
+        //public static string DescribeProduct(string name, decimal price, int quantity)
+        //{
+        //    var product = new { Name = name, Price = price, Quantity = quantity };
+        //    return $"Product: {product.Name}, Price: ${product.Price:F2}, Qty: {product.Quantity}";
+        //}
+
+
+
+        //Метод расширения, обязательно: Статический класс, Статический метод, Ключевое слово this, Тип первого параметра
+        //public static class StringExtensions
+        //{
+        //    public static int WordCount(this string text)
+        //    {
+        //        return text.Split(' ').Count(x => x.Length > 0);
+        //    }
+        //}
+
+
+
+        //Атрибуты
+        //[Obsolete("Use NewCalculation instead. This method will be removed in version 2.0.")]
+        //public static string OldCalculation(int x, int y)
+        //{
+        //    return $"Result: {x + y}";
+        //}
+
+        //public static string GetObsoleteMessage()
+        //{
+        //    return OldCalculation(5, 3);
+        //}
+
+
+
+        //Свой атрибут
+        //[AttributeUsage(AttributeTargets.Class, AllowMultiple = false)]
+        //public class AuthorAttribute : Attribute
+        //{
+        //    public string Name { get; }
+        //    public string Version { get; set; } = "1.0";
+
+        //    public AuthorAttribute(string Name)
+        //    {
+        //        this.Name = Name;
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static string GetAuthorInfo(Type type)
+        //    {
+        //        if (type != typeof(Calculator) && type != typeof(StringHelper))
+        //        {
+        //            return "No author information";
+        //        }
+        //        var attr = type.GetCustomAttribute<AuthorAttribute>();
+        //        return $"Author: {attr.Name}, Version: {attr.Version}";
+        //    }
+        //}
+
+        //[Author("John Smith", Version = "2.0")]
+        //public class Calculator
+        //{
+        //    public int Add(int a, int b) => a + b;
+        //}
+
+        //[Author("Jane Doe")]
+        //public class StringHelper
+        //{
+        //    public string Reverse(string s) => new string(s.ToCharArray().Reverse().ToArray());
+        //}
     }
 }
