@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Net.Mail;
 using System.Numerics;
 using System.Reflection;
 using System.Text;
@@ -3023,5 +3024,187 @@ namespace Tasks.dometrain
         //{
         //    public string Reverse(string s) => new string(s.ToCharArray().Reverse().ToArray());
         //}
+
+
+        //Файл с Dispose()
+        //public class LockedResource : IDisposable
+        //{
+        //    private static readonly HashSet<string> _lockedResources = new HashSet<string>();
+        //    private readonly string _resourceName;
+        //    private bool _disposed = false;
+
+        //    public string ResourceName => _resourceName;
+        //    public bool IsLocked => !_disposed;
+
+        //    public LockedResource(string resourceName)
+        //    {
+        //        if (string.IsNullOrEmpty(resourceName))
+        //            throw new ArgumentException("Resource name cannot be empty", nameof(resourceName));
+
+        //        if (_lockedResources.Contains(resourceName))
+        //            throw new InvalidOperationException($"Resource '{resourceName}' is already locked");
+
+        //        _resourceName = resourceName;
+        //        _lockedResources.Add(resourceName);
+        //    }
+
+        //    public string Process(string content)
+        //    {
+        //        if (_disposed)
+        //            throw new ObjectDisposedException(nameof(LockedResource));
+
+        //        return $"[{_resourceName}] Processed: {content}";
+        //    }
+
+        //    public static bool IsAvailable(string resourceName)
+        //    {
+        //        return !_lockedResources.Contains(resourceName);
+        //    }
+
+        //    public void Dispose()
+        //    {
+        //        if (!_disposed)
+        //        {
+        //            _lockedResources.Remove(_resourceName);
+        //            _disposed = true;
+        //        }
+        //    }
+        //}
+
+        //Решение к Dispose()
+        //public static string ProcessLockedResource(string resourceName, string content)
+        //{
+        //    using (var resourse = new LockedResource(resourceName))
+        //    {
+        //        return resourse.Process(content);
+        //    }
+        //}
+
+        //public static bool IsResourceAvailable(string resourceName)
+        //{
+        //    return LockedResource.IsAvailable(resourceName);
+        //}
+
+        //public static string ProcessThenReport(string resourceName, string content)
+        //{
+        //    string s;
+        //    using (var resourse = new LockedResource(resourceName))
+        //    {
+        //        s = resourse.Process(content);
+        //    }
+        //    return $"Result: {s}, ReleasedAfterUse: {LockedResource.IsAvailable(resourceName)}";
+        //}
+
+
+
+
+        //Init-Only Properties ключевое слово init позволяет только один раз назначить значение свойству во время создания объекта
+        //public class Solution
+        //{
+        //    public static string CreateAndDescribePerson(string name, int age, string city)
+        //    {
+        //        var person = new Person
+        //        {
+        //            Name = name,
+        //            Age = age,
+        //            City = city
+        //        };
+        //        return $"Name: {person.Name}, Age: {person.Age}, City: {person.City}";
+        //    }
+        //}
+
+        //public class Person
+        //{
+        //    public string Name { get; init; }
+        //    public int Age { get; init; }
+        //    public string City { get; init; }
+        //}
+
+
+
+
+        //Модификатор required (C# 11+) помечает свойства, которые обязательно должны быть установлены во время инициализации объекта.
+        //public class Solution
+        //{
+        //    public static string CreateProduct(string name, decimal price, string category)
+        //    {
+        //        var product = new Product
+        //        {
+        //            Name = name,
+        //            Price = price,
+        //            Category = category
+        //        };
+        //        return $"Product: {product.Name}, Price: ${product.Price:F2}, Category: {product.Category}";
+        //    }
+        //}
+
+        //public class Product
+        //{
+        //    public required string Name { get; init; }
+        //    public required decimal Price { get; init; }
+        //    public required string Category { get; init; }
+        //}
+
+
+
+
+        //Необработанные строковые литералы (C# 11+) позволяют писать строки без экранирования специальных символов. Они начинаются и заканчиваются как минимум тремя двойными кавычками (""")
+        //public static string CreatePersonJson(string name, int age, string city)
+        //{
+        //    return $$"""
+        //    {
+        //        "name": "{{name}}",
+        //        "age": {{age}},
+        //        "city": "{{city}}"
+        //    }
+        //    """;
+        //}
+
+
+
+
+        //Выражения коллекций (C# 12+) предоставляют лаконичный способ создания массивов, списков и других коллекций с помощью синтаксиса [...].
+        //public static int[] CreateNumberArray(int first, int second, int third, int fourth, int fifth)
+        //{
+        //    return [first, second, third, fourth, fifth];
+        //}
+
+
+
+
+        //Оператор spread .. (C# 12+) позволяет «разворачивать» или распаковывать элементы одной коллекции внутри другой. Это невероятно удобно для объединения массивов, списков или любых перечисляемых коллекций.
+        //public static int[] MergeArrays(int[] first, int[] second)
+        //{
+        //    return [.. first, .. second];
+        //}
+
+
+
+
+        //Первичные конструкторы (C# 12+) позволяют объявлять параметры конструктора прямо в объявлении класса, избавляя от шаблонного кода (boilerplate) для простых классов.
+        //public class Employee(string name, string department, int yearsOfService)
+        //{
+        //    public string Name => name;
+        //    public string Department => department;
+        //    public int YearsOfService => yearsOfService;
+
+        //    public string GetDescription()
+        //    {
+        //        return $"{Name} works in {Department} for {yearsOfService} years";
+        //    }
+        //}
+
+        //public class Solution
+        //{
+        //    public static string DescribeEmployee(string name, string department, int yearsOfService)
+        //    {
+        //        var employee = new Employee(name, department, yearsOfService);
+        //        return employee.GetDescription();
+        //    }
+        //}
+
+
+
+
     }
 }
