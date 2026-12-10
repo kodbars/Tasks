@@ -5,6 +5,7 @@ using System.Net.Mail;
 using System.Numerics;
 using System.Reflection;
 using System.Text;
+using System.Text.Json;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Tasks.dometrain
@@ -3205,6 +3206,172 @@ namespace Tasks.dometrain
 
 
 
+        //Неявное преобразование
+        //public static double ConvertToDouble(int number)
+        //{
+        //    return number;
+        //}
+
+
+
+        //Явное преобразование (Casting)
+        //public static int CastToInt(double value)
+        //{
+        //    return (int)value;
+        //}
+
+
+
+        //Класс Convert
+        //public static string ConvertValues(string numberString, double decimalValue, bool boolValue)
+        //{
+        //    return $"{Convert.ToInt32(numberString) + Convert.ToInt32(decimalValue)}:{Convert.ToString(boolValue)}";
+        //}
+
+
+
+        //Методы Parse
+        //public static int ParseStringToInt(string numberString)
+        //{
+        //    return int.Parse(numberString);
+        //}
+
+
+
+        //Методы TryParse
+        //public static int SafeParseToInt(string input, int defaultValue)
+        //{
+        //    if (int.TryParse(input, out int n))
+        //    {
+        //        return n;
+        //    }
+        //    return defaultValue;
+        //}
+
+
+
+        //Арифметика с проверкой переполнения
+        //checked блок проверяет переполнение значимого типа по типу int и выбрасывает исключение(OverflowException) если тип переполнен
+        //public static string SafeMultiply(int a, int b)
+        //{
+        //    string s = string.Empty;
+        //    try
+        //    {
+        //        checked
+        //        {
+        //            s = $"{a * b}";
+        //        }
+
+        //    }
+        //    catch (OverflowException ex)
+        //    {
+        //        s = "overflow";
+        //    }
+        //    return s;
+        //}
+
+
+
+        //Непроверяемая арифметика (Unchecked Arithmetic)
+        //unchecked разрешает переполнение и не выбрасывает исключение. Зачем? В некоторых организациях это может быть запрещено, а данный способ разрешает это выполнять
+        //public static int UncheckedAdd(int a, int b)
+        //{
+        //    unchecked
+        //    {
+        //        return a + b;
+        //    }
+        //}
+
+
+
+        //Запись текстовых файлов
+        //Когда вы вызываете File.WriteAllText, среда выполнения открывает (или создает) файл, записывает всю строку и автоматически закрывает дескриптор.
+        //public static void WriteToFile(string filePath, string content)
+        //{
+        //    File.WriteAllText(filePath, content);
+        //    Console.WriteLine($"Successfully wrote to {filePath}");
+        //    Console.WriteLine($"Content: {content}");
+        //}
+
+
+
+        //Чтение текстовых файлов
+        //File.ReadAllText — это самый простой способ прочитать весь текстовый файл в строку в C#. Он открывает файл, считывает все содержимое, закрывает его и возвращает текст.
+        //public static void ReadAndPrintFile(string filePath)
+        //{
+        //    if (File.Exists(filePath))
+        //    {
+        //        Console.Write(File.ReadAllText(filePath));
+        //    }
+        //}
+
+
+
+
+        //Работа со строками файла
+        //public static string[] ReadFileLines(string filePath)
+        //{
+        //    return File.ReadAllLines(filePath);
+        //}
+
+
+
+        //Проверка существования файла
+        //public static string SafeReadFile(string filePath)
+        //{
+        //    if (File.Exists(filePath))
+        //    {
+        //        return File.ReadAllText(filePath);
+        //    }
+        //    return "File not found";
+        //}
+
+
+
+        //Работа с путями
+        //public static string BuildFilePath(string directory, string fileName)
+        //{
+        //    return Path.Combine(directory, fileName); //Безопасная конкатенация пути к файлу
+        //}
+
+        //public static string GetFileNameFromPath(string filePath)
+        //{
+        //    return Path.GetFileName(filePath); //Извлекает имя файла с расширением
+        //}
+
+        //public static string GetFileExtension(string filePath)
+        //{
+        //    return Path.GetExtension(filePath); //Извлекает расширение файла с точкой
+        //}
+
+
+
+        //Сериализация JSON
+        //public static string SerializeProduct(string name, decimal price, int quantity)
+        //{
+        //    Product p = new Product
+        //    {
+        //        Name = name,
+        //        Price = price,
+        //        Quantity = quantity
+        //    };
+
+        //    return JsonSerializer.Serialize(p);
+        //}
+
+
+
+
+        //Десериализация JSON
+        //public static Product DeserializeProduct(string json)
+        //{
+        //    return JsonSerializer.Deserialize<Product>(json);
+        //}
+
+
+
+        //Что такое HttpClient?
+        //HttpClient — это основной класс в .NET для отправки HTTP-запросов и получения HTTP-ответов от веб-сервисов и API.
 
     }
 }
