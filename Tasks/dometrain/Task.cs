@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Net;
+using System.Net.Http.Json;
 using System.Net.Mail;
 using System.Numerics;
 using System.Reflection;
@@ -3372,6 +3374,320 @@ namespace Tasks.dometrain
 
         //Что такое HttpClient?
         //HttpClient — это основной класс в .NET для отправки HTTP-запросов и получения HTTP-ответов от веб-сервисов и API.
+        //public static HttpClient CreateHttpClient()
+        //{
+        //    HttpClient cl = new();
+        //    return cl;
+        //}
+
+
+
+        //Выполнение GET-запросов с помощью HttpClient
+        //public static async Task<string> FetchContent(string url)
+        //{
+        //    using HttpClient cl = new();
+        //    return await cl.GetStringAsync(url);
+        //}
+
+
+
+        //HttpResponseMessage
+        //public static async Task<int> GetStatusCode(string url)
+        //{
+        //    using HttpClient cl = new();
+        //    HttpResponseMessage response = await cl.GetAsync(url);
+        //    return (int)response.StatusCode; //возвращает код статуса
+        //}
+
+        //public static async Task<bool> IsRequestSuccessful(string url)
+        //{
+        //    using HttpClient cl = new();
+        //    HttpResponseMessage response = await cl.GetAsync(url);
+        //    return response.IsSuccessStatusCode; //возвращает true при коде ответа 200-299
+        //}
+
+        //public static async Task<string> ReadResponseContent(string url)
+        //{
+        //    using HttpClient cl = new();
+        //    HttpResponseMessage response = await cl.GetAsync(url);
+        //    return await response.Content.ReadAsStringAsync(); //возвращает тело ответа
+        //}
+
+
+
+        //Коды состояния HTTP
+        //public static async Task<string> CheckStatusCode(string url)
+        //{
+        //    using HttpClient cl = new();
+        //    HttpResponseMessage response = await cl.GetAsync(url);
+        //    return response.StatusCode switch
+        //    {
+        //        HttpStatusCode.OK => "OK",
+        //        HttpStatusCode.NotFound => "Not Found",
+        //        _ => "Error"
+        //    };
+        //}
+
+
+
+        //Что такое BaseAddress?
+        //public static async Task<string> FetchWithBaseAddress(string baseUrl, string relativePath)
+        //{
+        //    using HttpClient cl = new();
+        //    cl.BaseAddress = new Uri(baseUrl); //Устанавливает базовый адрес. Например https://api.example.com/ и его можно использовать в относительном пути
+        //    return await cl.GetStringAsync(relativePath);
+        //}
+
+
+
+        //Выполнение POST-запросов
+        //public static async Task<int> PostData(string url, string data)
+        //{
+        //    using HttpClient cl = new();
+        //    var content = new StringContent(data, Encoding.UTF8, "text/plain");
+        //    var response = await cl.PostAsync(url, content);
+        //    return (int)response.StatusCode;
+        //}
+
+
+
+        //Отправка JSON в POST-запросах
+        //using System;
+        //using System.Net.Http;
+        //using System.Net.Http.Json;
+        //using System.Text;
+        //using System.Text.Json;
+        //using System.Threading.Tasks;
+
+        //public class Solution
+        //    {
+        //        public static async Task<int> PostJsonContent(string url, string name, int age)
+        //        {
+        //            using HttpClient cl = new();
+        //            string json = JsonSerializer.Serialize(new Person() { Name = name, Age = age });
+        //            var content = new StringContent(json, Encoding.UTF8, "application/json");
+        //            var response = await cl.PostAsync(url, content);
+        //            return (int)response.StatusCode;
+        //        }
+
+        //        public static async Task<int> PostWithJsonExtension(string url, string name, int age)
+        //        {
+        //            using HttpClient cl = new();
+        //            var response = await cl.PostAsJsonAsync(url, new Person() { Name = name, Age = age });
+        //            return (int)response.StatusCode;
+        //        }
+        //    }
+
+        //    public class Person
+        //    {
+        //        public string Name { get; set; }
+        //        public int Age { get; set; }
+        //    }
+
+
+
+        //Десериализация JSON-ответов
+        //public class User
+        //{
+        //    public string Name { get; set; }
+        //    public int Age { get; set; }
+        //    public string Email { get; set; }
+        //}
+
+        //public class Solution
+        //{
+        //    public static async Task<string> GetUserName(string url)
+        //    {
+        //        using HttpClient cl = new();
+        //        var json = await cl.GetStringAsync(url);
+        //        var options = new JsonSerializerOptions
+        //        {
+        //            PropertyNameCaseInsensitive = true
+        //        };
+        //        User user = JsonSerializer.Deserialize<User>(json, options);
+        //        return user.Name;
+        //    }
+
+        //    public static async Task<int> GetUserAge(string url)
+        //    {
+        //        using HttpClient cl = new();
+        //        var json = await cl.GetStringAsync(url);
+        //        var options = new JsonSerializerOptions
+        //        {
+        //            PropertyNameCaseInsensitive = true
+        //        };
+        //        User user = JsonSerializer.Deserialize<User>(json, options);
+        //        return user.Age;
+        //    }
+        //}
+
+
+
+        //Заголовки HTTP-запросов
+        //public static async Task<string> FetchWithHeaders(string url, string authToken, string acceptType)
+        //{
+        //    using HttpClient cl = new();
+        //    cl.DefaultRequestHeaders.Add("Authorization", $"Bearer {authToken}");
+        //    cl.DefaultRequestHeaders.Add("Accept", acceptType);
+        //    return await cl.GetStringAsync(url);
+        //}
+
+
+
+        //Обработка ошибок HTTP
+        //public static async Task<string> SafeFetch(string url)
+        //{
+        //    try
+        //    {
+        //        using HttpClient cl = new();
+        //        var response = await cl.GetAsync(url);
+        //        if (response.IsSuccessStatusCode)
+        //        {
+        //            return "Success";
+        //        }
+        //        return "Failed";
+        //    }
+        //    catch (HttpRequestException)
+        //    {
+        //        return "Failed";
+        //    }
+        //}
+
+
+
+        //Запросы PUT и DELETE
+        //public static async Task<int> ExecuteRequest(string url, string method, string jsonContent = null)
+        //{
+        //    using HttpClient cl = new();
+        //    if (method.ToUpper() == "PUT")
+        //    {
+        //        var content = new StringContent(jsonContent);
+        //        var response = await cl.PutAsync(url, content);
+        //        return (int)response.StatusCode;
+        //    }
+        //    else if (method.ToUpper() == "DELETE")
+        //    {
+        //        var response = await cl.DeleteAsync(url);
+        //        return (int)response.StatusCode;
+        //    }
+        //    return 500;
+        //}
+
+
+
+
+        //Асинхронные HTTP-операции
+        //public static async Task<string[]> FetchAllConcurrently(string[] urls)
+        //{
+        //    using HttpClient cl = new();
+        //    var tasks = urls.Select(url => cl.GetStringAsync(url));
+        //    return await Task.WhenAll(tasks); //такое решение запускает несколько запросов асинхронно 
+        //}
+
+
+
+        //Коллекции params в C# 13
+        //public static int SumAll(params List<int> numbers)
+        //{
+        //    return numbers.Sum();
+        //}
+
+
+
+        //Тип Lock в C# 13
+        //public class Solution
+        //{
+        //    private static int _counter = 0;
+        //    private static readonly Lock _lock = new Lock();
+
+        //    public static int IncrementCounter(int times)
+        //    {
+        //        // Reset counter for each test
+        //        _counter = 0;
+
+        //        // Create multiple threads that increment the counter
+        //        Thread[] threads = new Thread[times];
+
+        //        for (int i = 0; i < times; i++)
+        //        {
+        //            threads[i] = new Thread(() => SafeIncrement());
+        //            threads[i].Start();
+        //        }
+
+        //        // Wait for all threads to complete
+        //        foreach (var thread in threads)
+        //        {
+        //            thread.Join();
+        //        }
+
+        //        return _counter;
+        //    }
+
+        //    private static void SafeIncrement()
+        //    {
+        //        using (_lock.EnterScope())
+        //        {
+        //            _counter++;
+        //        }
+        //    }
+        //}
+
+
+
+        //Partial-свойства в C# 13
+        //public partial class Person
+        //{
+        //    public string FirstName { get; set; } = "";
+        //    public string LastName { get; set; } = "";
+        //    public int BirthYear { get; set; }
+
+        //    public partial string FullName { get; }
+        //    public partial int Age { get; }
+
+        //    public string Summary => $"{FullName} is {Age} years old";
+        //}
+
+        //public partial class Person
+        //{
+        //    public partial string FullName
+        //    {
+        //        get => $"{FirstName} {LastName}";
+        //    }
+
+        //    public partial int Age
+        //    {
+        //        get
+        //        {
+        //            return 2024 - BirthYear;
+        //        }
+        //    }
+        //}
+
+
+
+        //Ключевое слово field в C# 14
+        //public class EmailValidator
+        //{
+
+        //    public string Email
+        //    {
+        //        get => field;
+        //        set
+        //        {
+        //            if (value.Contains('@') && !string.IsNullOrEmpty(value))
+        //            {
+        //                field = value;
+        //            }
+        //            else
+        //            {
+        //                throw new ArgumentException("Invalid email format");
+        //            }
+        //        }
+        //    }
+        //}
+
+
+
 
     }
 }
