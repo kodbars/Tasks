@@ -4,7 +4,7 @@ class Program
 {
     static void Main()
     {
-        _2_TheCheapestWay _2_TheCheapestWay = new _2_TheCheapestWay();
-        _2_TheCheapestWay.Decision();
+        Class_12 class_12 = new Class_12();
+        class_12.Test();
     }
 }
