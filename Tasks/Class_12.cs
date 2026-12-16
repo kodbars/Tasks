@@ -6,7 +6,6 @@ namespace Tasks
 {
     internal class Class_12
     {
-
         public void Test()
         {
             int n = Convert.ToInt32(Console.ReadLine());
@@ -15,29 +14,43 @@ namespace Tasks
             {
                 for (int j = 0; j < n; j++)
                 {
-                    array[i, n] = Convert.ToInt32(Console.ReadLine());
+                    array[i, j] = Convert.ToInt32(Console.ReadLine());
                 }
             }
-            int start = Convert.ToInt32(Console.ReadLine());
-            int end = Convert.ToInt32(Console.ReadLine());
+            int startIndex = Convert.ToInt32(Console.ReadLine()) - 1;
+            int endIndex = Convert.ToInt32(Console.ReadLine()) - 1;
 
-            
+
+            int p = Test2(startIndex, endIndex, n, array);
+
+            Console.WriteLine(p);
+        }
+
+
+        private int Test2(int startIndex, int endIndex, int n, int[,] array)
+        {
+            List<int> points = new List<int>();
+            int p = 0;
+
+            points.Clear();
             for (int i = 0; i < n; i++)
             {
-                if(array[start, i] == 1)
+                if (array[startIndex, i] == 1)
                 {
-                    for (int j = 0;j < n; j++)
-                    {
-                        for (int k = 0; k < n; k++)
-                        {
-                            if (j != i)
-                            {
-
-                            }
-                        }
-                    }
+                    points.Add(i);
                 }
             }
+
+            foreach (int i in points)
+            {
+                if (i == endIndex)
+                {
+                    return 1;
+                }
+                return 1 + Test2(i, endIndex, n, array);
+            }
+
+            return -1;
         }
     }
 }
