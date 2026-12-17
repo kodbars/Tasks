@@ -30,9 +30,7 @@ namespace Tasks
         private int Test2(int startIndex, int endIndex, int n, int[,] array)
         {
             List<int> points = new List<int>();
-            int p = 0;
 
-            points.Clear();
             for (int i = 0; i < n; i++)
             {
                 if (array[startIndex, i] == 1)
