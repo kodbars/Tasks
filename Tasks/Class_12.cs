@@ -6,34 +6,38 @@ namespace Tasks
 {
     internal class Class_12
     {
+        private int _n;
+        private int[,] _array;
         public void Test()
         {
-            int n = Convert.ToInt32(Console.ReadLine());
-            int[,] array = new int[n, n];
-            for (int i = 0; i < n; i++)
+            _n = Convert.ToInt32(Console.ReadLine());
+            _array = new int[_n, _n];
+            for (int i = 0; i < _n; i++)
             {
-                for (int j = 0; j < n; j++)
+                for (int j = 0; j < _n; j++)
                 {
-                    array[i, j] = Convert.ToInt32(Console.ReadLine());
+                    _array[i, j] = Convert.ToInt32(Console.ReadLine());
                 }
             }
             int startIndex = Convert.ToInt32(Console.ReadLine()) - 1;
             int endIndex = Convert.ToInt32(Console.ReadLine()) - 1;
 
+            int p = Test2(startIndex, endIndex);
 
-            int p = Test2(startIndex, endIndex, n, array);
+
 
             Console.WriteLine(p);
         }
 
 
-        private int Test2(int startIndex, int endIndex, int n, int[,] array)
+        private int Test2(int startIndex, int endIndex)
         {
             List<int> points = new List<int>();
+            bool[] _isEdge = new bool[_n];
 
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < _n; i++)
             {
-                if (array[startIndex, i] == 1)
+                if (_array[startIndex, i] == 1)
                 {
                     points.Add(i);
                 }
@@ -41,15 +45,17 @@ namespace Tasks
 
             foreach (int i in points)
             {
+                if (_isEdge[i] == true)
+                    continue;
                 if (i == endIndex)
                 {
                     return 1;
                 }
-                return 1 + Test2(i, endIndex, n, array);
+                _isEdge[i] = true;
+                return 1 + Test2(i, endIndex);
             }
 
             return -1;
         }
     }
 }
-//Ищу решение
