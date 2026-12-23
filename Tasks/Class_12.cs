@@ -8,6 +8,7 @@ namespace Tasks
     {
         private int _n;
         private int[,] _array;
+        List<int> _edges = new();
         public void Test()
         {
             _n = Convert.ToInt32(Console.ReadLine());
@@ -22,19 +23,20 @@ namespace Tasks
             int startIndex = Convert.ToInt32(Console.ReadLine()) - 1;
             int endIndex = Convert.ToInt32(Console.ReadLine()) - 1;
 
-            int p = Test2(startIndex, endIndex);
+            List<int> array = new();
+            Test2(startIndex, endIndex, array, 0);
 
 
 
-            Console.WriteLine(p);
         }
 
 
-        private int Test2(int startIndex, int endIndex)
+        private void Test2(int startIndex, int endIndex, List<int> array, int count)
         {
             List<int> points = new List<int>();
-            bool[] _isEdge = new bool[_n];
-
+            List<int> edges = [.. array];
+            edges.Add(startIndex);
+             
             for (int i = 0; i < _n; i++)
             {
                 if (_array[startIndex, i] == 1)
@@ -45,19 +47,23 @@ namespace Tasks
 
             foreach (int i in points)
             {
-                if (_isEdge[i] == true)
-                    continue;
-                if (i == endIndex)
+                foreach (int j in edges)
                 {
-                    return 1;
+                    if (i != j)
+                    {
+                        if (i == endIndex)
+                        {
+                            count++;
+                            break;
+                        }
+                        count++;
+                        Test2(i, endIndex, edges, count);
+                    }
+                    
                 }
-                _isEdge[i] = true;
-                return 1 + Test2(i, endIndex);
             }
-
-            return -1;
         }
     }
 }
 
-//решение задачи 22.12
+//решение задачи 23.12
