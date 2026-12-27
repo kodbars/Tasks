@@ -12,25 +12,29 @@ namespace Tasks
         public void Test()
         {
             _n = Convert.ToInt32(Console.ReadLine());
-            _array = new int[5, 5] {
-                { 0, 1, 0, 0, 1},
-                { 1, 0, 1, 0, 1},
-                { 0, 1, 0, 1, 1},
-                { 0, 0, 1, 0, 1},
-                { 1, 1, 1, 1, 0}};
-            //for (int i = 0; i < _n; i++)
-            //{
-            //    for (int j = 0; j < _n; j++)
-            //    {
-            //        _array[i, j] = Convert.ToInt32(Console.ReadLine());
-            //    }
-            //}
-            int startIndex = Convert.ToInt32(Console.ReadLine()) - 1;
-            int endIndex = Convert.ToInt32(Console.ReadLine()) - 1;
+            //_array = new int[5, 5] {
+            //    { 0, 1, 0, 0, 1},
+            //    { 1, 0, 1, 0, 1},
+            //    { 0, 1, 0, 1, 1},
+            //    { 0, 0, 1, 0, 1},
+            //    { 1, 1, 1, 1, 0}};
 
-            List<int> array = new();
-            Test2(startIndex, endIndex, array, 0);
-            Console.WriteLine(string.Join(" ", _edges));
+            _array = new int[_n,_n];
+
+            for (int i = 0; i < _n; i++)
+            {
+                int[] b = Console.ReadLine().Split(" ").Select(x => Convert.ToInt32(x)).ToArray();
+                for (int j = 0; j < _n; j++)
+                {
+                    _array[i, j] = b[j];
+                }
+            }
+
+        int startIndex = Convert.ToInt32(Console.ReadLine()) - 1;
+        int endIndex = Convert.ToInt32(Console.ReadLine()) - 1;
+
+        Test2(startIndex, endIndex, new(), 0);
+        Console.WriteLine(string.Join(" ", _edges));
         }
 
 
@@ -39,6 +43,7 @@ namespace Tasks
             List<int> points = new List<int>();
             List<int> edges = [.. array];
             edges.Add(startIndex);
+
 
             for (int i = 0; i < _n; i++)
             {
@@ -54,14 +59,12 @@ namespace Tasks
                 {
                     if (i == endIndex)
                     {
-                        count++;
-                        _edges.Add(count);
-                        break;
+                        _edges.Add(count + 1);
+                        continue;
                     }
-                    count++;
-                    Test2(i, endIndex, edges, count);
+                    Test2(i, endIndex, edges, count + 1);
                 }
-                
+
             }
         }
     }
