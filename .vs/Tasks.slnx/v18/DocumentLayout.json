@@ -3,16 +3,16 @@
   "WorkspaceRootPath": "F:\\VS_Project\\Tasks\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{CA3CBC35-E0CA-3092-AE24-B470A9E4772C}|Tasks\\Tasks.csproj|f:\\vs_project\\tasks\\tasks\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CA3CBC35-E0CA-3092-AE24-B470A9E4772C}|Tasks\\Tasks.csproj|solutionrelative:tasks\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{CA3CBC35-E0CA-3092-AE24-B470A9E4772C}|Tasks\\Tasks.csproj|f:\\vs_project\\tasks\\tasks\\class_12.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CA3CBC35-E0CA-3092-AE24-B470A9E4772C}|Tasks\\Tasks.csproj|solutionrelative:tasks\\class_12.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{CA3CBC35-E0CA-3092-AE24-B470A9E4772C}|Tasks\\Tasks.csproj|f:\\vs_project\\tasks\\tasks\\_2_thecheapestway.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CA3CBC35-E0CA-3092-AE24-B470A9E4772C}|Tasks\\Tasks.csproj|solutionrelative:tasks\\_2_thecheapestway.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CA3CBC35-E0CA-3092-AE24-B470A9E4772C}|Tasks\\Tasks.csproj|f:\\vs_project\\tasks\\tasks\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CA3CBC35-E0CA-3092-AE24-B470A9E4772C}|Tasks\\Tasks.csproj|solutionrelative:tasks\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{CA3CBC35-E0CA-3092-AE24-B470A9E4772C}|Tasks\\Tasks.csproj|f:\\vs_project\\tasks\\tasks\\dometrain\\task.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -30,17 +30,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Class_12.cs",
               "DocumentMoniker": "F:\\VS_Project\\Tasks\\Tasks\\Class_12.cs",
               "RelativeDocumentMoniker": "Tasks\\Class_12.cs",
               "ToolTip": "F:\\VS_Project\\Tasks\\Tasks\\Class_12.cs",
               "RelativeToolTip": "Tasks\\Class_12.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABMAAAAkAAAAAAAAAA==",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAEgAAAATAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T16:18:07.591Z",
               "EditorCaption": ""
@@ -59,15 +59,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "_2_TheCheapestWay.cs",
               "DocumentMoniker": "F:\\VS_Project\\Tasks\\Tasks\\_2_TheCheapestWay.cs",
               "RelativeDocumentMoniker": "Tasks\\_2_TheCheapestWay.cs",
               "ToolTip": "F:\\VS_Project\\Tasks\\Tasks\\_2_TheCheapestWay.cs",
               "RelativeToolTip": "Tasks\\_2_TheCheapestWay.cs",
-              "ViewState": "AgIAABYAAAAAAAAAAAAgwDAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACsAAAAAAAAAAAAgwDAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-14T08:35:59.746Z"
+              "WhenOpened": "2026-10-14T08:35:59.746Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -83,7 +84,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "Program.cs",
               "DocumentMoniker": "F:\\VS_Project\\Tasks\\Tasks\\Program.cs",
               "RelativeDocumentMoniker": "Tasks\\Program.cs",
